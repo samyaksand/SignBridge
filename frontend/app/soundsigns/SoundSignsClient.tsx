@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { StatusMessage } from '@/components/ui/StatusMessage';
 import { resolveGlossClips, type GlossClip } from '@/lib/soundsigns/islGlossVideos';
+import { FeedbackButtons } from '@/components/isl/FeedbackButtons';
 
 // Same backend used by the original vendored SoundSigns frontend's own
 // useSpeechRecognition hook, pinned to the port the soundsigns service
@@ -343,6 +344,8 @@ export function SoundSignsClient() {
                 <p className="text-xs font-semibold text-[var(--color-text-muted)]">ISL gloss</p>
                 <p className="mt-1 text-lg font-medium text-[var(--color-text)]">{gloss}</p>
               </div>
+
+              <FeedbackButtons itemId={gloss} />
 
               {unresolvedWords.length > 0 && (
                 <div className="mt-3">

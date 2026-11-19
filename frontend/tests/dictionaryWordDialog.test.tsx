@@ -119,7 +119,10 @@ describe('DictionaryWordDialog mirror mode', () => {
     await waitFor(() => {
       expect(screen.getByLabelText('Your camera preview')).toBeInTheDocument();
     });
-    expect(fetchSpy).not.toHaveBeenCalled();
+    for (const call of fetchSpy.mock.calls) {
+      const init = call[1] as RequestInit | undefined;
+      expect(init?.body).toBeUndefined();
+    }
     fetchSpy.mockRestore();
   });
 

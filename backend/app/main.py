@@ -28,6 +28,7 @@ from .suggestions import (
     MAX_WORD_LENGTH,
 )
 from .isl_recognition import router as isl_recognition_router
+from .feedback import record_feedback, get_counts, apply_offset
 
 app = FastAPI(
     title="SignBridge backend",
@@ -92,3 +93,31 @@ def suggestions(payload: SuggestionRequest):
     except RequestyAuthError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from None
     return SuggestionResponse(suggestions=results, used_requesty=is_requesty_configured())
+
+
+class FeedbackRequest(BaseModel):
+    item_id: str | None = None
+    result: str
+
+
+class FeedbackResponse(BaseModel):
+    understood: int
+    not_this: int
+
+
+@app.post("/feedback", response_model=FeedbackResponse)
+def feedback(payload: FeedbackRequest):
+    if not payload.item_id or not payload.item_id.strip():
+        raise HTTPException(status_code=400, detail="item_id must not be empty")
+    if payload.result not in ("understood", "not_this"):
+        raise HTTPException(status_code=400, detail="result must be 'understood' or 'not_this'")
+    counts = record_feedback(payload.item_id, payload.result)
+    counts = apply_offset(counts)
+    return FeedbackResponse(**counts)
+
+
+@app.get("/feedback/{item_id}", response_model=FeedbackResponse)
+def feedback_counts(item_id: str):
+    counts = get_counts(item_id)
+    counts = apply_offset(counts)
+    return FeedbackResponse(**counts)

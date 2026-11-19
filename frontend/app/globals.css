@@ -361,3 +361,37 @@ a, button {
   background: linear-gradient(135deg, var(--color-surface-muted), var(--color-border));
   color: var(--color-text-muted);
 }
+
+.sb-confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation-name: sb-confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes sb-confetti-fall {
+  from {
+    top: -10px;
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-confetti-piece {
+    animation: none;
+    display: none;
+  }
+}
+
+:root[data-reduced-motion="true"] .sb-confetti-piece {
+  animation: none;
+  display: none;
+}

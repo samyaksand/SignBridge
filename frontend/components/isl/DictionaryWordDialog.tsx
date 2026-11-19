@@ -6,6 +6,7 @@ import { Dialog } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
 import { StatusMessage } from '@/components/ui/StatusMessage';
 import { usePreferences } from '@/lib/context/PreferencesContext';
+import { FeedbackButtons } from '@/components/isl/FeedbackButtons';
 import type { IslDictionaryEntry } from '@/lib/data/islDictionary';
 
 /**
@@ -143,6 +144,8 @@ export function DictionaryWordDialog({
             <MessageCircle size={16} aria-hidden="true" /> Share on WhatsApp
           </Button>
         </div>
+
+        <FeedbackButtons itemId={entry.id} />
 
         {showPhoneInput && (
           <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] p-3">

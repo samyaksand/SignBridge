@@ -1,6 +1,15 @@
 import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { SoundSignsClient } from '@/app/soundsigns/SoundSignsClient';
+import { PreferencesProvider } from '@/lib/context/PreferencesContext';
+
+function renderClient() {
+  return render(
+    <PreferencesProvider>
+      <SoundSignsClient />
+    </PreferencesProvider>
+  );
+}
 
 type WindowWithSpeech = typeof window & {
   SpeechRecognition?: unknown;
@@ -41,7 +50,7 @@ describe('SoundSignsClient', () => {
   });
 
   it('does not show any permission or licensing disclosure text on the page', () => {
-    render(<SoundSignsClient />);
+    renderClient();
     expect(screen.queryByText(/Used with explicit permission/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/not open source/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Ahmad Ataba/i)).not.toBeInTheDocument();
@@ -50,13 +59,13 @@ describe('SoundSignsClient', () => {
   });
 
   it('starts with the microphone off and never auto-starts it', () => {
-    render(<SoundSignsClient />);
+    renderClient();
     expect(screen.getByText(/Microphone is off/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Start Microphone/i })).toBeInTheDocument();
   });
 
   it('starts and stops the microphone lifecycle on explicit button presses', () => {
-    render(<SoundSignsClient />);
+    renderClient();
     fireEvent.click(screen.getByRole('button', { name: /Start Microphone/i }));
     expect(screen.getByText(/Listening/i)).toBeInTheDocument();
 
@@ -67,7 +76,7 @@ describe('SoundSignsClient', () => {
   it('shows a text input fallback when the browser has no Web Speech API support', () => {
     delete windowWithSpeech.SpeechRecognition;
     delete windowWithSpeech.webkitSpeechRecognition;
-    render(<SoundSignsClient />);
+    renderClient();
     expect(screen.getByText(/does not support live speech recognition/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Type a sentence/i)).toBeInTheDocument();
   });
@@ -76,7 +85,7 @@ describe('SoundSignsClient', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    render(<SoundSignsClient />);
+    renderClient();
     fireEvent.click(screen.getByRole('button', { name: /Start Microphone/i }));
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -91,7 +100,7 @@ describe('SoundSignsClient', () => {
 
     delete windowWithSpeech.SpeechRecognition;
     delete windowWithSpeech.webkitSpeechRecognition;
-    render(<SoundSignsClient />);
+    renderClient();
 
     fireEvent.change(screen.getByLabelText(/Type a sentence/i), {
       target: { value: 'hello' },
@@ -122,7 +131,7 @@ describe('SoundSignsClient', () => {
 
     delete windowWithSpeech.SpeechRecognition;
     delete windowWithSpeech.webkitSpeechRecognition;
-    render(<SoundSignsClient />);
+    renderClient();
 
     fireEvent.change(screen.getByLabelText(/Type a sentence/i), {
       target: { value: 'hello thumbs up' },
@@ -139,7 +148,7 @@ describe('SoundSignsClient', () => {
 
     delete windowWithSpeech.SpeechRecognition;
     delete windowWithSpeech.webkitSpeechRecognition;
-    render(<SoundSignsClient />);
+    renderClient();
 
     fireEvent.change(screen.getByLabelText(/Type a sentence/i), {
       target: { value: 'hello' },
