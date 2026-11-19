@@ -10,7 +10,7 @@ describe('Deafblind caregiver guide page', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/hand-under-hand/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/identify yourself by touch/i)).toBeInTheDocument();
-    expect(screen.getByText(/not a complete tactile ASL or ISL curriculum/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a complete tactile ISL curriculum/i)).toBeInTheDocument();
   });
 
   it('links back to the homepage', () => {

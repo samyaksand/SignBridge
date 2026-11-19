@@ -143,6 +143,20 @@ def test_model_no_longer_available_message_is_transient():
     assert _is_transient_error(err) is True
 
 
+def test_invalid_model_message_is_transient():
+    """Regression: Requesty's router can rewrite a model name internally
+    (e.g. 'mistral/leanstral-1-5' surfaced back as 'labs-leanstral-1-5')
+    and reject it as unrecognized with a 400. A real request crashed with
+    an unhandled 500 before this case was added, since '400' is not in
+    the transient status-code list and the message didn't match any of
+    the other model-unavailable phrasings."""
+    err = RuntimeError(
+        "Error code: 400 - {'error': {'origin': 'provider', 'message': "
+        "'Invalid model: labs-leanstral-1-5'}}"
+    )
+    assert _is_transient_error(err) is True
+
+
 def test_model_not_approved_for_key_is_transient_not_auth():
     """Regression: Requesty returns a real 403 when a specific model is not
     on this key's approved list, not when the key itself is invalid. This
@@ -346,6 +360,29 @@ def test_get_suggestions_falls_back_locally_when_requesty_exhausts_transient_fai
 
     transient_errors = [_TransientError("x") for _ in REQUESTY_MODEL_PRIORITY]
     fake_client = _FakeOpenAIClient(transient_errors)
+    import openai as openai_module
+
+    monkeypatch.setattr(openai_module, "OpenAI", lambda **kwargs: fake_client)
+
+    result = suggestions_module.get_suggestions(["help"], "en")
+    assert "I need help" in result
+
+
+def test_get_suggestions_falls_back_locally_on_an_unclassified_requesty_exception(monkeypatch):
+    """Regression: a Requesty failure that is neither transient nor an auth
+    error (a brand-new, unanticipated error shape) must still fall back to
+    the local curated list, not crash the request. _call_requesty re-raises
+    immediately on a non-transient, non-auth exception, so get_suggestions
+    itself must catch it rather than letting it propagate uncaught."""
+    import app.suggestions as suggestions_module
+
+    monkeypatch.setenv("REQUESTY_API_KEY", "fake-key-for-test")
+    monkeypatch.delenv("REQUESTY_MODEL", raising=False)
+
+    class _UnclassifiedError(Exception):
+        pass
+
+    fake_client = _FakeOpenAIClient([_UnclassifiedError("a completely new, unanticipated failure shape")])
     import openai as openai_module
 
     monkeypatch.setattr(openai_module, "OpenAI", lambda **kwargs: fake_client)

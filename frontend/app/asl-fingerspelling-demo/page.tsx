@@ -1,9 +1,9 @@
-import { FishAslDemoClient } from './FishAslDemoClient';
+import { LetterLensClient } from './LetterLensClient';
 
 export const metadata = {
   title: 'Letter Lens - SignBridge',
 };
 
-export default function FishAslDemoPage() {
-  return <FishAslDemoClient />;
+export default function LetterLensPage() {
+  return <LetterLensClient />;
 }

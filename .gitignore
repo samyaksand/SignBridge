@@ -43,4 +43,7 @@ Thumbs.db
 .vscode/
 *.log
 
+DEPLOYMENT.md
+docs/
+
 .claude/

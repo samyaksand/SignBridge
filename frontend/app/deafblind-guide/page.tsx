@@ -17,8 +17,8 @@ export default function DeafblindGuidePage() {
         If the child you care for is deafblind, the visual sign videos elsewhere on SignBridge
         were not built with them in mind. This page is a short, honest starting orientation to
         tactile signing and hand-under-hand signing for a hearing, sighted caregiver who is new
-        to this. It is not a tactile ASL or ISL curriculum, SignBridge does not have one and
-        does not claim to.
+        to this. It is not a tactile ISL curriculum, SignBridge does not have one and does not
+        claim to.
       </p>
 
       <Card className="mt-6 flex flex-col gap-3 p-6">
@@ -105,7 +105,7 @@ export default function DeafblindGuidePage() {
           What this page is, and is not
         </h2>
         <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
-          This is a starting orientation written with care, not a complete tactile ASL or ISL
+          This is a starting orientation written with care, not a complete tactile ISL
           curriculum, not a substitute for guidance from a qualified deafblind education
           specialist or intervenor, and not a medical or clinical resource. It has not been
           reviewed by any certifying body or organization, and SignBridge does not claim any

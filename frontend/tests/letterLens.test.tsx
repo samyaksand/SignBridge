@@ -19,7 +19,7 @@ vi.mock('next/script', () => ({
   },
 }));
 
-const { FishAslDemoClient } = await import('@/app/asl-fingerspelling-demo/FishAslDemoClient');
+const { LetterLensClient } = await import('@/app/asl-fingerspelling-demo/LetterLensClient');
 
 const FAKE_LANDMARKS = Array.from({ length: 21 }, (_, i) => ({
   x: 0.1 * i,
@@ -61,7 +61,7 @@ function fireAllScriptLoads() {
   });
 }
 
-describe('FishAslDemoClient', () => {
+describe('LetterLensClient', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -69,7 +69,7 @@ describe('FishAslDemoClient', () => {
   });
 
   it('shows a loading state before the CDN scripts have loaded, and never auto-starts the camera', () => {
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     expect(screen.getByText(/Loading hand-tracking and letter model/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /start camera/i })).not.toBeInTheDocument();
   });
@@ -79,7 +79,7 @@ describe('FishAslDemoClient', () => {
     const tfStub = stubTf(new Array(26).fill(0));
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ json: async () => ({ 0: 'A' }) }));
 
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     fireAllScriptLoads();
 
     await waitFor(() => {
@@ -107,7 +107,7 @@ describe('FishAslDemoClient', () => {
       configurable: true,
     });
 
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     fireAllScriptLoads();
 
     const startButton = await screen.findByRole('button', { name: /start camera/i });
@@ -152,7 +152,7 @@ describe('FishAslDemoClient', () => {
       configurable: true,
     });
 
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     fireAllScriptLoads();
 
     const startButton = await screen.findByRole('button', { name: /start camera/i });
@@ -175,7 +175,7 @@ describe('FishAslDemoClient', () => {
     vi.stubGlobal('Hands', undefined);
     vi.stubGlobal('tf', undefined);
 
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     // Neither window.Hands nor window.tf ever becomes available, the real
     // failure path this component takes when a CDN script errors out or is
     // blocked: initMediapipe and initModel both bail out and leave their
@@ -201,7 +201,7 @@ describe('FishAslDemoClient', () => {
     stubTf(new Array(26).fill(0));
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ json: async () => ({ 0: 'A' }) }));
 
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /start camera/i })).toBeInTheDocument();
@@ -209,7 +209,7 @@ describe('FishAslDemoClient', () => {
   });
 
   it('does not show the removed third-party license disclosure text on the page', () => {
-    render(<FishAslDemoClient />);
+    render(<LetterLensClient />);
     expect(screen.queryByText(/No LICENSE file was found/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Experimental, third-party demo\./i)).not.toBeInTheDocument();
   });

@@ -14,10 +14,9 @@ import type {
 
 type LoadState = 'loading' | 'ready' | 'failed';
 
-// Mirrors the temporal smoothing from the original vendored ASL demo this
-// page was ported from (no longer kept on disk, see docs/ASL_FINGERSPELLING.md):
-// a majority vote over the last 10 frames, requiring 7+ agreeing votes
-// before a letter is considered stable enough to show.
+// A majority vote over the last 10 frames, requiring 7+ agreeing votes
+// before a letter is considered stable enough to show. See
+// docs/ISL_FINGERSPELLING.md for the full feature-extraction writeup.
 const HISTORY_SIZE = 10;
 const VOTE_THRESHOLD = 7;
 const CONFIDENCE_THRESHOLD = 0.85;
@@ -45,11 +44,10 @@ interface TfModel {
 }
 
 /**
- * Extracts the same translation-invariant, scale-invariant, orientation-aware
- * 79-value feature vector as the original vendored ASL demo's
- * extractRobustFeatures() (see docs/ASL_FINGERSPELLING.md for provenance):
- * 21 landmarks centered on the wrist and scaled by
- * the middle-knuckle distance (63 values), 5 fingertip-to-origin distances
+ * Extracts a translation-invariant, scale-invariant, orientation-aware
+ * 79-value feature vector (see docs/ISL_FINGERSPELLING.md for the full
+ * writeup): 21 landmarks centered on the wrist and scaled by the
+ * middle-knuckle distance (63 values), 5 fingertip-to-origin distances
  * plus 5 fingertip-to-knuckle distances (10 values), a palm normal vector
  * (3 values) and a hand direction vector (3 values).
  */
@@ -112,7 +110,7 @@ function extractRobustFeatures(landmarks: MediapipeHandLandmark[]): number[] {
   return flatFeatures;
 }
 
-export function FishAslDemoClient() {
+export function LetterLensClient() {
   const [cameraOn, setCameraOn] = useState(false);
   const [handsState, setHandsState] = useState<LoadState>('loading');
   const [modelState, setModelState] = useState<LoadState>('loading');
@@ -332,7 +330,7 @@ export function FishAslDemoClient() {
         Letter Lens
       </h1>
       <p className="mt-2 max-w-xl text-sm text-[var(--color-text-muted)]">
-        Spell out the ASL alphabet (A-Z) with your hand in front of the camera, and see what
+        Spell out the ISL alphabet (A-Z) with your hand in front of the camera, and see what
         letter SignBridge reads back, live. Everything runs in your browser. Nothing from your
         camera leaves your device.
       </p>
