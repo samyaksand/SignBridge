@@ -1,6 +1,6 @@
 # SignBridge
 
-**Connecting hands, bridging worlds.**
+Built after two years volunteering at HKI Mumbai, where I apparently relearn ISL every single visit, every week 😅
 
 [![Live on Cloudflare Workers](https://img.shields.io/badge/live-signbridge.samyaksand.com-1a9c4a?style=for-the-badge&logo=cloudflare&logoColor=white)](https://signbridge.samyaksand.com)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org)
@@ -33,23 +33,23 @@ SignBridge closes that gap:
 
 <div align="center">
 
-| 500 | 136 | 99.99997% | $0 |
-|:---:|:---:|:---:|:---:|
-| verified ISL words | quick picture cards | model accuracy vs. the original | monthly hosting cost |
+| 500 | 136 |
+|:---:|:---:|
+| verified ISL words | quick picture cards |
 
 </div>
 
-## The two core features
+## Core Features
 
-**📖 Explore Signs**: a searchable library of 500 verified ISL words,
-filterable by category, with a daily practice checklist.
-
-**🎙️ Talk to Sign**: speak a sentence, SignBridge converts it to real
-ISL sentence structure with an LLM, then plays the matching video clips.
-
-Also included: **Quick Cards** (136 picture cards), **Word Signs**
-(camera-based ISL word recognition), and **Letter Lens** (real-time ISL
-fingerspelling, fully client-side).
+- 📖 **Explore Signs**: a searchable library of 500 verified ISL words,
+  filterable by category, with a daily practice checklist.
+- 🎙️ **Talk to Sign**: speak a sentence, SignBridge converts it to real
+  ISL sentence structure with an LLM, then plays the matching video clips.
+- 🃏 **Quick Cards**: 136 picture cards for quick, everyday communication.
+- ✋ **Word Signs**: camera-based ISL word recognition.
+- 🔤 **Letter Lens**: real-time fingerspelling, fully client-side.
+- 👍 **Feedback**: simple "Understood / Not this one" votes on each sign,
+  used to guide what the community actually finds useful over time.
 
 ## Built with
 
@@ -65,9 +65,12 @@ fingerspelling, fully client-side).
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 LLM translation via **Requesty** (fallback: OpenRouter, Groq, Gemini).
 Hand-tracking via **MediaPipe Hands**, fully in-browser.
+
+![SignBridge architecture](.github/architecture.svg)
 
 <details>
 <summary><strong>Running it locally</strong></summary>
@@ -89,3 +92,4 @@ See `DEPLOYMENT.md` for the full production deployment guide, and `docs/`
 for architecture, privacy, and per-feature technical detail.
 
 </details>
+
